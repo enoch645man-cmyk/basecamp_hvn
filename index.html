@@ -35,9 +35,11 @@ table{border-collapse:collapse;width:100%;font-size:13px;min-width:600px}th,td{p
 table.sm2{min-width:0}table.sm2 td:first-child,table.st td:first-child{text-align:left;color:var(--mut)}table.st{min-width:560px}table.st td b{color:var(--tx)}
 .gen{padding:11px 0;border-bottom:1px solid var(--line)}.gen .balls{white-space:nowrap}.gen small{display:block;color:var(--mut);margin-top:5px;font-size:12px}
 .flash{animation:fl 1.5s}@keyframes fl{from{background:#0f3a33}to{background:var(--card)}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}.chip b{color:var(--tx)}
+.sub{font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 6px}.sub:first-child{margin-top:0}
+.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cell{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:5px}.cell .ball{margin:0}.cell b{font-size:12.5px;color:var(--tx);font-weight:700;line-height:1}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
 .cheer{margin:26px 0 8px;text-align:center;padding:22px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(242,184,75,.12));font-size:15px;line-height:1.7;color:var(--tx)}.cheer small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
-@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:17px}.pickgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.opt{font-size:14px;height:54px;min-height:54px}.genbar{grid-template-columns:100px 1fr}}
+@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:17px}.pickgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.opt{font-size:14px;height:54px;min-height:54px}.genbar{grid-template-columns:100px 1fr}.cgrid{gap:6px}}
 @media(max-width:360px){.opt{font-size:13px}}
 </style></head><body>
 <header><div><h1>로또 <em>6/45</em> 분석 대시보드</h1><small id="rng"></small></div><div id="badge">확인 중</div></header>
@@ -132,11 +134,11 @@ function renderAn(){const R=rec(),M=R.map(r=>met(r.slice(2,8))),N=R.length;
   const src=k=='sum'?v.map(sbin):v,mo=mode(src),b=Object.keys(mo).sort((x,y)=>mo[y]-mo[x]||x-y)[0],mv=(k=='sum'?slab(+b):b)+` (${mo[b]}회)`;
   const d=mean(r10)-mean(v);return`<tr><td>${nm}</td><td><b>${mean(v).toFixed(2)}</b></td><td>${med(v)}</td><td>${sd(v).toFixed(2)}</td><td>${Math.min(...v)}</td><td>${Math.max(...v)}</td><td>${mv}</td><td>${mean(r10).toFixed(2)} <small class="${d>=0?'ok':'err'}">${d>=0?'▲':'▼'}${Math.abs(d).toFixed(2)}</small></td></tr>`}).join('');
  const f=Array(46).fill(0),last=Array(46).fill(-1);M.forEach((m,i)=>m.a.forEach(n=>{f[n]++;last[n]=i}));
- const ns=Array.from({length:45},(_,i)=>i+1),hot=[...ns].sort((a,b)=>f[b]-f[a]||a-b).slice(0,8),cold=[...ns].sort((a,b)=>f[a]-f[b]||a-b).slice(0,8);
- const chip=n=>`<span class="chip">${ball(n)}<b>${f[n]}회</b></span>`;
- $('hotcold').innerHTML=`<div style="font-size:12px;color:var(--mut)">많이 나온 번호 TOP 8</div><div class="chips">${hot.map(chip).join('')}</div><div style="font-size:12px;color:var(--mut);margin-top:12px">적게 나온 번호 하위 8</div><div class="chips">${cold.map(chip).join('')}</div><div style="font-size:12px;color:var(--mut);margin-top:12px">평균 출현 ${(6*N/45).toFixed(1)}회 · 최다 ${f[hot[0]]}회 · 최소 ${f[cold[0]]}회</div>`;
- const gp=ns.map(n=>[n,last[n]<0?N:N-1-last[n]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,8);
- $('gaps').innerHTML=`<div class="chips">${gp.map(([n,g])=>`<span class="chip">${ball(n)}<b>${g}회 전</b></span>`).join('')}</div><div style="font-size:12px;color:var(--mut);margin-top:12px">직전 회차 번호: ${M[N-1].a.map(x=>ball(x)).join('')}</div>`;
+ const ns=Array.from({length:45},(_,i)=>i+1),hot=[...ns].sort((a,b)=>f[b]-f[a]||a-b).slice(0,10),cold=[...ns].sort((a,b)=>f[a]-f[b]||a-b).slice(0,10);
+ const cell=(n,t)=>`<div class="cell">${ball(n)}<b>${t}</b></div>`;
+ $('hotcold').innerHTML=`<div class="sub">상위 10개 (많이 나온 번호)</div><div class="cgrid">${hot.map(n=>cell(n,f[n]+'회')).join('')}</div><div class="sub">하위 10개 (적게 나온 번호)</div><div class="cgrid">${cold.map(n=>cell(n,f[n]+'회')).join('')}</div><div class="note">평균 출현 ${(6*N/45).toFixed(1)}회 · 최다 ${f[hot[0]]}회 · 최소 ${f[cold[0]]}회</div>`;
+ const gp=ns.map(n=>[n,last[n]<0?N:N-1-last[n]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,10);
+ $('gaps').innerHTML=`<div class="sub">미출현 상위 10개</div><div class="cgrid">${gp.map(([n,g])=>cell(n,g+'회 전')).join('')}</div><div class="note">직전 회차 번호: ${M[N-1].a.map(x=>ball(x)).join('')}</div>`;
  if(!inited){inited=true;presetTop()}else drawOpts()}
 function gen(){const n=+$('g_n').value,inc=Object.keys(pk).filter(k=>pk[k]==1).map(Number),ex=new Set(Object.keys(pk).filter(k=>pk[k]==2).map(Number));
  if(inc.length>6)return $('out').innerHTML='<div class="err" style="margin-top:8px">필수 번호는 최대 6개까지 선택할 수 있습니다.</div>';
