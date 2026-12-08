@@ -14,12 +14,15 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:13px
 input,select,button{padding:10px;font-size:16px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg2);color:var(--tx);max-width:100%;font-family:inherit}select{width:100%}
 input:focus,select:focus{outline:2px solid rgba(56,189,248,.5);border-color:var(--ac)}
 input.s{width:100%;text-align:center;padding:10px 0}input[readonly]{color:var(--gold);background:var(--bg)}
-button{background:linear-gradient(135deg,var(--ac2),#1d4ed8);border:0;font-weight:700;cursor:pointer;color:#fff}button.g{background:var(--card2);border:1px solid var(--line);color:var(--tx);font-weight:600}button.big{width:100%;min-height:50px;font-size:17px}button.sm{min-height:30px;padding:3px 10px;font-size:13px;background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.5);color:var(--bad)}
-.fg{margin:0 0 14px}.fg>.t{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fg>.t small{font-weight:400;color:var(--mut);font-size:11.5px}
-.opts{display:flex;flex-wrap:wrap;gap:6px}.opt{min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:var(--bg2);border:1px solid var(--line);color:var(--mut);border-radius:10px;line-height:1.25;text-align:center}.opt small{display:block;font-size:11px;font-weight:500;opacity:.85}.opt.on{background:linear-gradient(135deg,var(--ac2),#1d4ed8);border-color:var(--ac);color:#fff}
-.pickgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}.pk{min-height:42px;padding:0;font-size:15px;font-weight:700;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:9px;-webkit-tap-highlight-color:transparent}.pk.inc{background:rgba(52,211,153,.22);border-color:var(--ok);color:var(--ok)}.pk.exc{background:rgba(248,113,113,.2);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.selbox{font-size:13px;margin-top:8px;line-height:1.7}
+button{background:linear-gradient(135deg,var(--ac2),#1d4ed8);border:0;font-weight:700;cursor:pointer;color:#fff}button.g{background:var(--card2);border:1px solid var(--line);color:var(--tx);font-weight:600}button.big{width:100%;min-height:52px;font-size:17px}button.sm{min-height:30px;padding:3px 10px;font-size:13px;background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.5);color:var(--bad)}
+.fg{padding:12px 0;border-top:1px solid var(--line)}.fg:first-of-type{border-top:0;padding-top:4px}.fg>.t{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:20px}.fg>.t small{font-weight:600;color:var(--mut);font-size:12px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}.fg>.t small.on{color:var(--ac);border-color:rgba(56,189,248,.5)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{width:100%;height:56px;min-height:56px;padding:4px 2px;font-size:15px;font-weight:700;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:11px;line-height:1.2;text-align:center;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;-webkit-tap-highlight-color:transparent}.opt small{display:block;font-size:11px;font-weight:500;color:var(--mut)}.opt.on{background:linear-gradient(135deg,var(--ac2),#1d4ed8);border-color:var(--ac);color:#fff}.opt.on small{color:#cfe0ff}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.btnrow button{width:100%}
+.pickgrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.pk{width:100%;aspect-ratio:1/1;min-height:40px;padding:0;font-size:15px;font-weight:700;background:var(--bg2);border:1px solid var(--line);color:var(--tx);border-radius:10px;-webkit-tap-highlight-color:transparent}.pk.inc{background:rgba(52,211,153,.22);border-color:var(--ok);color:var(--ok)}.pk.exc{background:rgba(248,113,113,.2);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.selbox{font-size:13px;margin-top:10px;line-height:2}.selbox .ball{margin:0 2px 0 0}
+.genbar{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:end}.genbar label{font-size:12px;color:var(--mut)}.genbar select{margin-top:5px}
 .inp6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
 .fl span{display:block;background:var(--card2);border:1px solid var(--line);color:var(--tx);padding:11px;border-radius:10px;text-align:center;font-weight:600;font-size:16px;cursor:pointer}
 .msg{font-size:13px;margin-top:8px}.ok{color:var(--ok)}.err{color:var(--bad)}
@@ -34,7 +37,8 @@ table.sm2{min-width:0}table.sm2 td:first-child,table.st td:first-child{text-alig
 .flash{animation:fl 1.5s}@keyframes fl{from{background:#0f3a33}to{background:var(--card)}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}.chip b{color:var(--tx)}
 .cheer{margin:26px 0 8px;text-align:center;padding:22px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(37,99,235,.18),rgba(242,184,75,.12));font-size:15px;line-height:1.7;color:var(--tx)}.cheer small{display:block;color:var(--mut);margin-top:4px;font-size:12px}
-@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:17px}.pickgrid{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:600px){main{padding:10px}.grid{grid-template-columns:1fr}.card{padding:14px}header h1{font-size:17px}.pickgrid{grid-template-columns:repeat(7,minmax(0,1fr))}.opt{font-size:14px;height:54px;min-height:54px}.genbar{grid-template-columns:100px 1fr}}
+@media(max-width:360px){.opt{font-size:13px}}
 </style></head><body>
 <header><div><h1>로또 <em>6/45</em> 분석 대시보드</h1><small id="rng"></small></div><div id="badge">확인 중</div></header>
 <main>
@@ -61,13 +65,13 @@ table.sm2{min-width:0}table.sm2 td:first-child,table.st td:first-child{text-alig
 <div class="fg"><div class="t">숫자 합계<small id="s_sum"></small></div><div class="opts" id="o_sum"></div></div>
 <div class="fg"><div class="t">연속숫자 갯수<small id="s_con"></small></div><div class="opts" id="o_con"></div></div>
 <div class="fg"><div class="t">AC값<small id="s_ac"></small></div><div class="opts" id="o_ac"></div></div>
-<div class="row" style="margin:0"><button class="g" onclick="clearReq()">요건 모두 해제</button><button class="g" onclick="presetTop()">최빈값으로 되돌리기</button></div></div>
+<div class="btnrow"><button class="g" onclick="clearReq()">요건 모두 해제</button><button class="g" onclick="presetTop()">최빈값으로 되돌리기</button></div></div>
 <div class="card"><h2>필수 · 제외 번호</h2><p>번호를 누를 때마다 필수 → 제외 → 해제 순서로 바뀝니다.</p>
 <div class="legend"><span><i style="background:var(--ok)"></i>필수 포함</span><span><i style="background:var(--bad)"></i>제외</span></div>
 <div class="pickgrid" id="pick"></div><div class="selbox" id="pickSel"></div>
-<div class="row" style="margin-bottom:0"><button class="g" onclick="clrPick()">번호 선택 해제</button></div></div>
+<div class="btnrow"><button class="g" style="grid-column:1/3" onclick="clrPick()">번호 선택 해제</button></div></div>
 </div>
-<div class="card"><div class="fgrid2" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><label style="font-size:12px;color:var(--mut);flex:0 0 130px">세트 수<select id="g_n"><option>5</option><option>3</option><option>7</option><option>10</option></select></label><div style="flex:1;min-width:200px"><button class="big" onclick="gen()">조합 생성</button></div></div>
+<div class="card"><div class="genbar"><label>세트 수<select id="g_n"><option>5</option><option>3</option><option>7</option><option>10</option></select></label><button class="big" onclick="gen()">조합 생성</button></div>
 <div id="out"></div></div>
 <h2 class="sec"><span>3</span>당첨번호 입력</h2>
 <div class="grid">
@@ -105,7 +109,7 @@ const sel={odd:new Set(),low:new Set(),sum:new Set(),con:new Set(),ac:new Set()}
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length,med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2},sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
 function drawOpts(){['odd','low','sum','con','ac'].forEach(k=>{
  $('o_'+k).innerHTML=KEYS[k].map(v=>`<button class="opt ${sel[k].has(v)?'on':''}" onclick="togOpt('${k}',${v})">${FMT[k](v)}<small>${CNT[k][v]||0}회</small></button>`).join('');
- $('s_'+k).textContent=sel[k].size?`${sel[k].size}개 선택`:'제한 없음'})}
+ $('s_'+k).textContent=sel[k].size?`${sel[k].size}개 선택`:'제한 없음';$('s_'+k).className=sel[k].size?'on':''})}
 function togOpt(k,v){sel[k].has(v)?sel[k].delete(v):sel[k].add(v);drawOpts()}
 function clearReq(){for(const k in sel)sel[k].clear();drawOpts()}
 function topKey(c,keys){let b=keys[0];keys.forEach(k=>{if((c[k]||0)>(c[b]||0))b=k});return b}
